@@ -4,7 +4,6 @@ import { MainCard } from "../components/MainCard";
 import { ContentBox } from "../components/ContentBox";
 import { Header } from "../components/Header";
 import { DateAndTime } from "../components/DateAndTime";
-import { Search } from "../components/Search";
 import { MetricsBox } from "../components/MetricsBox";
 import { UnitSwitch } from "../components/UnitSwitch";
 import { LoadingScreen } from "../components/LoadingScreen";
@@ -18,13 +17,24 @@ export const App = () => {
   const [unitSystem, setUnitSystem] = useState("metric");
 
   useEffect(() => {
-    const getData = async () => {
-      const res = await fetch("/api/data");
-      const data = await res.json();
-      setWeatherData({ ...data });
-    };
+  const getData = async () => {
+    const res = await fetch("/api/data");
+    const data = await res.json();
+    setWeatherData({ ...data });
+  };
+
+  // Chargement initial
+  getData();
+
+  // Rafraîchissement toutes les heures
+  const interval = setInterval(() => {
     getData();
-  }, [triggerFetch]);
+  }, 3600000);
+
+  // Nettoyage à la destruction du composant
+  return () => clearInterval(interval);
+}, []);
+
 
 
   const changeSystem = () =>
