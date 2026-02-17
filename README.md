@@ -51,3 +51,9 @@ Any feature requests and pull requests are welcome!
 ## License
 
 The project is under [MIT license](https://choosealicense.com/licenses/mit/).
+
+## Modifications apportées
+- Remplacement de l’API OpenWeather par Open-Meteo
+- Mise en place d’une configuration statique via un fichier JSON
+- Suppression de la recherche dynamique de ville
+- Rafraîchissement automatique des données météo toutes les heures
